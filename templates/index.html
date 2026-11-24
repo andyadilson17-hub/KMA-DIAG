@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f2147">
+    <meta name="description" content="KMA-DIAG - Ferramenta de diagnóstico da maturidade em Gestão do Conhecimento.">
+
+    <title>KMA-DIAG | Gestão do Conhecimento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- BRAND -->
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brandGradient"
+                                x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#35c6ff"/>
+                                <stop offset="100%" stop-color="#3978ff"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path
+                            d="M24 4 L42 14 L42 34 L24 44 L6 34 L6 14 Z"
+                            fill="url(#brandGradient)"
+                        />
+
+                        <path
+                            d="M16 15 L16 33 M16 24 L30 15 M16 24 L30 33"
+                            stroke="#ffffff"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            fill="none"
+                        />
+                    </svg>
+                </div>
+
+                <div class="brand-info">
+                    <h2>KMA-DIAG</h2>
+                    <span>Knowledge Management</span>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION LABEL -->
+            <div class="sidebar-label">
+                MENU PRINCIPAL
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-nav" aria-label="Navegação principal">
+
+                <a href="#" class="nav-item active" data-page="home">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 10.5L12 3L21 10.5"/>
+                            <path d="M5.5 9.5V20H18.5V9.5"/>
+                            <path d="M9 20V14H15V20"/>
+                        </svg>
+                    </span>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a href="#" class="nav-item" data-page="assessment">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="3" width="14" height="18" rx="2"/>
+                            <path d="M9 8H15"/>
+                            <path d="M9 12H15"/>
+                            <path d="M9 16H13"/>
+                        </svg>
+                    </span>
+
+                    <span>Avaliação</span>
+
+                </a>
+
+
+                <a href="#" class="nav-item" data-page="results">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 19V10"/>
+                            <path d="M10 19V5"/>
+                            <path d="M16 19V8"/>
+                            <path d="M22 19V3"/>
+                            <path d="M2 19H22"/>
+                        </svg>
+                    </span>
+
+                    <span>Resultados</span>
+
+                </a>
+
+
+                <a href="#" class="nav-item" data-page="diagnosis">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3L14.2 8.2L19.5 10.5L14.2 12.8L12 18L9.8 12.8L4.5 10.5L9.8 8.2Z"/>
+                            <path d="M19 16L20 18L22 19L20 20L19 22L18 20L16 19L18 18Z"/>
+                        </svg>
+                    </span>
+
+                    <span>Diagnóstico IA</span>
+
+                </a>
+
+
+                <a href="#" class="nav-item" data-page="improvement">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M8 9H16"/>
+                            <path d="M8 13H16"/>
+                            <path d="M8 17H13"/>
+                        </svg>
+                    </span>
+
+                    <span>Plano de melhoria</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+
+                    <div class="help-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M9.5 9A2.5 2.5 0 0 1 14 7.5C14.8 8.3 15 9 15 10C15 11.5 12 12 12 14"/>
+                            <path d="M12 17.5V18"/>
+                        </svg>
+                    </div>
+
+                    <h3>Sobre o sistema</h3>
+
+                    <p>
+                        Ferramenta de apoio à avaliação da maturidade
+                        em Gestão do Conhecimento.
+                    </p>
+
+                </div>
+
+
+                <div class="sidebar-footer">
+
+                    <span class="status-dot"></span>
+
+                    <span>Protótipo académico</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <div class="breadcrumb-wrapper">
+
+                        <span class="breadcrumb">
+                            KMA-DIAG
+                        </span>
+
+                        <span class="breadcrumb-separator">
+                            /
+                        </span>
+
+                        <span class="breadcrumb-current" id="pageTitle">
+                            Início
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="system-status">
+
+                        <span class="status-dot"></span>
+
+                        <span>Sistema activo</span>
+
+                    </div>
+
+
+                    <div class="user-avatar" aria-label="KMA-DIAG">
+                        KM
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+            <section class="content" id="pageContent">
+
+
+                <!-- =============================================
+                     HOME VIEW
+                ============================================== -->
+                <div class="page-view" id="homeView">
+
+
+                    <!-- HERO -->
+                    <section class="hero">
+
+                        <div class="hero-content">
+
+                            <div class="hero-tag">
+
+                                <span class="hero-tag-icon">
+                                    ✦
+                                </span>
+
+                                Diagnóstico organizacional inteligente
+
+                            </div>
+
+
+                            <h1>
+                                Conhecimento organizado.
+
+                                <span>
+                                    Organizações mais inteligentes.
+                                </span>
+                            </h1>
+
+
+                            <p class="hero-description">
+                                Avalie a maturidade da Gestão do Conhecimento
+                                da sua organização, identifique oportunidades
+                                de melhoria e obtenha recomendações estratégicas
+                                apoiadas por Inteligência Artificial.
+                            </p>
+
+
+                            <button
+                                type="button"
+                                class="primary-button"
+                                id="startButton"
+                            >
+
+                                <span>
+                                    Iniciar avaliação
+                                </span>
+
+                                <span class="button-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- HERO VISUAL -->
+                        <div class="hero-visual" aria-hidden="true">
+
+                            <div class="visual-circle circle-1"></div>
+                            <div class="visual-circle circle-2"></div>
+                            <div class="visual-circle circle-3"></div>
+
+
+                            <div class="visual-center">
+
+                                <div class="visual-center-icon">
+                                    <svg viewBox="0 0 64 64">
+
+                                        <path
+                                            d="M32 8C18 8 10 19 10 32C10 45 19 54 32 54C45 54 54 45 54 32C54 19 46 8 32 8Z"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        />
+
+                                        <path
+                                            d="M21 22L21 42M21 32L42 22M21 32L42 42"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="4"
+                                            stroke-linecap="round"
+                                        />
+
+                                    </svg>
+                                </div>
+
+                                <span>KM</span>
+
+                                <small>KNOWLEDGE</small>
+
+                            </div>
+
+
+                            <div class="floating-card card-top">
+
+                                <span class="floating-icon">
+                                    ✦
+                                </span>
+
+                                Inteligência
+
+                            </div>
+
+
+                            <div class="floating-card card-bottom">
+
+                                <span class="floating-icon">
+                                    ◈
+                                </span>
+
+                                Evolução
+
+                            </div>
+
+
+                            <div class="hero-orbit orbit-1"></div>
+                            <div class="hero-orbit orbit-2"></div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- OVERVIEW -->
+                    <section class="overview-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-heading-content">
+
+                                <h2>
+                                    Dimensões de avaliação
+                                </h2>
+
+                                <p>
+                                    Conheça as cinco dimensões que serão
+                                    analisadas durante o diagnóstico.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DIMENSIONS GRID -->
+                        <div class="dimensions-grid">
+
+
+                            <!-- DIMENSION 1 -->
+                            <article class="dimension-card">
+
+                                <div class="dimension-card-top">
+
+                                    <div class="dimension-icon icon-blue">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 3L14.5 8.5L20 11L14.5 13.5L12 19L9.5 13.5L4 11L9.5 8.5Z"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="dimension-number">
+                                        01
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    Liderança e estratégia
+                                </h3>
+
+
+                                <p>
+                                    Avaliação do compromisso da liderança
+                                    e da estratégia organizacional.
+                                </p>
+
+                            </article>
+
+
+                            <!-- DIMENSION 2 -->
+                            <article class="dimension-card">
+
+                                <div class="dimension-card-top">
+
+                                    <div class="dimension-icon icon-purple">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="9" cy="8" r="3"/>
+                                            <circle cx="17" cy="9" r="2.5"/>
+                                            <path d="M3.5 19C3.5 15.5 6 13 9 13C12 13 14.5 15.5 14.5 19"/>
+                                            <path d="M15 14C18 14 20.5 16 20.5 18.5"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="dimension-number">
+                                        02
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    Cultura e pessoas
+                                </h3>
+
+
+                                <p>
+                                    Análise da colaboração, partilha de
+                                    conhecimento e aprendizagem entre
+                                    colaboradores.
+                                </p>
+
+                            </article>
+
+
+                            <!-- DIMENSION 3 -->
+                            <article class="dimension-card">
+
+                                <div class="dimension-card-top">
+
+                                    <div class="dimension-icon icon-orange">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                            <path d="M8 9H16"/>
+                                            <path d="M8 13H16"/>
+                                            <path d="M8 17H13"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="dimension-number">
+                                        03
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    Processos
+                                </h3>
+
+
+                                <p>
+                                    Avaliação da documentação, organização
+                                    e transferência do conhecimento.
+                                </p>
+
+                            </article>
+
+
+                            <!-- DIMENSION 4 -->
+                            <article class="dimension-card">
+
+                                <div class="dimension-card-top">
+
+                                    <div class="dimension-icon icon-green">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                            <path d="M8 21H16"/>
+                                            <path d="M12 19V21"/>
+                                            <path d="M7 10H17"/>
+                                            <path d="M7 14H12"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="dimension-number">
+                                        04
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    Tecnologia
+                                </h3>
+
+
+                                <p>
+                                    Análise das ferramentas utilizadas
+                                    para armazenar e partilhar conhecimento.
+                                </p>
+
+                            </article>
+
+
+                            <!-- DIMENSION 5 -->
+                            <article class="dimension-card">
+
+                                <div class="dimension-card-top">
+
+                                    <div class="dimension-icon icon-cyan">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 19L10 13L14 16L21 7"/>
+                                            <path d="M15 7H21V13"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="dimension-number">
+                                        05
+                                    </span>
+
+                                </div>
+
+
+                                <h3>
+                                    Aprendizagem e melhoria
+                                </h3>
+
+
+                                <p>
+                                    Avaliação da aprendizagem organizacional,
+                                    inovação e melhoria contínua.
+                                </p>
+
+                            </article>
+
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HOW IT WORKS -->
+                    <section class="process-card">
+
+
+                        <div class="process-header">
+
+                            <div class="process-header-content">
+
+                                <h2>
+                                    Como funciona?
+                                </h2>
+
+                                <p>
+                                    Conheça as etapas que compõem
+                                    o processo de diagnóstico.
+                                </p>
+
+                            </div>
+
+
+                            <span class="process-badge">
+                                4 etapas
+                            </span>
+
+                        </div>
+
+
+                        <!-- PROCESS GRID -->
+                        <div class="process-grid">
+
+
+                            <!-- STEP 1 -->
+                            <article class="process-step">
+
+                                <div class="process-step-top">
+
+                                    <div class="process-icon">
+                                        01
+                                    </div>
+
+                                    <span class="process-line"></span>
+
+                                </div>
+
+
+                                <h3>
+                                    Avaliação
+                                </h3>
+
+
+                                <p>
+                                    Responder às questões sobre a
+                                    realidade da organização.
+                                </p>
+
+                            </article>
+
+
+                            <!-- STEP 2 -->
+                            <article class="process-step">
+
+                                <div class="process-step-top">
+
+                                    <div class="process-icon">
+                                        02
+                                    </div>
+
+                                    <span class="process-line"></span>
+
+                                </div>
+
+
+                                <h3>
+                                    Análise
+                                </h3>
+
+
+                                <p>
+                                    Processar as respostas e calcular
+                                    as pontuações de maturidade.
+                                </p>
+
+                            </article>
+
+
+                            <!-- STEP 3 -->
+                            <article class="process-step">
+
+                                <div class="process-step-top">
+
+                                    <div class="process-icon">
+                                        03
+                                    </div>
+
+                                    <span class="process-line"></span>
+
+                                </div>
+
+
+                                <h3>
+                                    Diagnóstico IA
+                                </h3>
+
+
+                                <p>
+                                    Interpretar os resultados e
+                                    identificar pontos fortes e fragilidades.
+                                </p>
+
+                            </article>
+
+
+                            <!-- STEP 4 -->
+                            <article class="process-step">
+
+                                <div class="process-step-top">
+
+                                    <div class="process-icon">
+                                        04
+                                    </div>
+
+                                </div>
+
+
+                                <h3>
+                                    Plano de melhoria
+                                </h3>
+
+
+                                <p>
+                                    Apresentar recomendações e acções
+                                    estratégicas para a organização.
+                                </p>
+
+                            </article>
+
+
+                        </div>
+
+                    </section>
+
+
+                </div>
+
+
+                <!-- =============================================
+                     ASSESSMENT VIEW
+                ============================================== -->
+                <div class="page-view" id="assessmentView" hidden>
+
+                    <div id="assessmentContent"></div>
+
+                </div>
+
+
+                <!-- =============================================
+                     RESULTS VIEW
+                ============================================== -->
+                <div class="page-view" id="resultsView" hidden>
+
+                    <div id="resultsContent"></div>
+
+                </div>
+
+
+                <!-- =============================================
+                     AI DIAGNOSIS VIEW
+                ============================================== -->
+                <div class="page-view" id="diagnosisView" hidden>
+
+
+                    <div class="section-heading diagnosis-page-heading">
+
+                        <div class="section-heading-content">
+
+                            <h2>
+                                Diagnóstico IA
+                            </h2>
+
+                            <p>
+                                Interpretação inteligente dos resultados
+                                da avaliação da maturidade organizacional.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dimension-card diagnosis-placeholder">
+
+                        <h3>
+                            Diagnóstico não disponível
+                        </h3>
+
+                        <p>
+                            O diagnóstico será gerado após a conclusão
+                            da avaliação e o processamento dos resultados.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =============================================
+                     IMPROVEMENT PLAN VIEW
+                ============================================== -->
+                <div class="page-view" id="improvementView" hidden>
+
+
+                    <div class="section-heading improvement-page-heading">
+
+                        <div class="section-heading-content">
+
+                            <h2>
+                                Plano de melhoria
+                            </h2>
+
+                            <p>
+                                Ações estratégicas recomendadas para
+                                fortalecer a Gestão do Conhecimento.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dimension-card improvement-placeholder">
+
+                        <h3>
+                            Plano de melhoria não disponível
+                        </h3>
+
+                        <p>
+                            O plano de melhoria será disponibilizado
+                            após a geração do diagnóstico.
+                        </p>
+
+                        </div>
+
+
+                </div>
+
+
+                <!-- =============================================
+                     FOOTER
+                ============================================== -->
+                <footer class="page-footer">
+
+                    <div class="footer-brand">
+
+                        <span class="footer-brand-name">
+                            KMA-DIAG
+                        </span>
+
+                        <span class="footer-separator">
+                            |
+                        </span>
+
+                        <span class="footer-description">
+                            Sistema de Diagnóstico de Maturidade
+                            em Gestão do Conhecimento
+                        </span>
+
+                    </div>
+
+                </footer>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
